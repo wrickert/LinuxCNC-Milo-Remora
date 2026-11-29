@@ -1,0 +1,12 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Milo CNC (QtDragon)
+GenericName=Machine Controller
+Comment=Start LinuxCNC with the Milo v1.5 configuration in the QtDragon GUI (trial)
+Exec=linuxcnc /home/cnc/linuxcnc/configs/milo/milo-qtdragon.ini
+Icon=linuxcncicon
+Terminal=false
+StartupNotify=true
+Categories=X-CNC;Utility;
+Keywords=cnc;linuxcnc;milo;mill;qtdragon;
