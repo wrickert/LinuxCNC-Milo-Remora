@@ -229,6 +229,19 @@ exactly, so `spindle.0.at-speed` can be real feedback rather than a timer.
 📌 **Coil `0049H` (Forward) alone is sufficient to start** — `0048H` (Operation) was not required.
 The manual documents both forms; this is the one that works.
 
+### 🔄 DIRECTION — the run coil is `004AH` (Reverse) since 2026-11-29
+
+With the motor leads landed to their labels, the drive's *forward* spins the spindle backwards.
+It was once fixed by swapping two output leads at the drive; recabling for the shelf move put
+them back to the labels. William chose to keep the wiring matching the labels and swap in
+software. **The H100 has no direction-invert parameter** (searched the manual: `F023` only
+allows/blocks reverse and must stay `1`; `F197` is PID-only), so `spindle-mb2hal.ini` now writes
+coil `004AH` (74). The keypad's REV lamp is lit during normal cutting.
+
+🚨 **Not yet verified on the hardware.** Before cutting: `-t 0 -r 74 1` spins the correct way,
+`-t 0 -r 74 0` STOPS it, and `0220H` reads a positive frequency in reverse (if it reads
+negative, at-speed never goes true and M3 waits forever: safe, but needs an `abs` in the HAL).
+
 ### 🚨 CORRECTION — the ramp is 3.5 s, not 35 s
 
 `F014`/`F015` read **350**, and I first recorded that as **35.0 s** (unit 0.1 s). **That was wrong.**
