@@ -1,0 +1,31 @@
+##############################################################################
+# QTDRAGON POST-GUI — the spindle MB ERRORS box
+#
+# POSTGUI_HALFILE in milo-qtdragon.ini. It has to run after the GUI because
+# the qtdragon.* pins don't exist until qtvcp has started. AXIS (milo.ini)
+# never loads this file.
+#
+# mb2hal's num_errors counts CONSECUTIVE failures: the first good reply resets
+# it to 0 (mb2hal.c, 2.9 branch, "transaction and link OK"). The readback
+# transaction (spindle-fb, 0220H) polls continuously, so its counter is the
+# link health:
+#   MB ERRORS number = that count (climbs ~1/s while the drive is silent)
+#   box turns red    = 3+ failures in a row, so one reply lost to spindle
+#                      noise doesn't flash it; clears on the next good reply
+#
+# Spindle amps/volts are NOT wired: 0222H output current is still unverified
+# on the hardware (VFD-H100.md) and the Pi's mb2hal reads only 0220H.
+##############################################################################
+
+loadrt conv_u32_float names=mb-errors-float
+loadrt wcomp names=mb-link-ok
+addf mb-errors-float servo-thread
+addf mb-link-ok servo-thread
+
+# connected = 0, 1 or 2 consecutive errors (wcomp is strictly between)
+setp mb-link-ok.min -0.5
+setp mb-link-ok.max 2.5
+
+net spindle-mb-errors   mb2hal.spindle-fb.num_errors => qtdragon.spindle-modbus-errors-u32 mb-errors-float.in
+net spindle-mb-errors-f mb-errors-float.out => mb-link-ok.in
+net spindle-mb-link-ok  mb-link-ok.out => qtdragon.spindle-modbus-connection
