@@ -26,6 +26,13 @@ FILES=(
   "milo.hal:milo.hal"
   "spindle.hal:spindle.hal"
   "spindle-mb2hal.ini:spindle-mb2hal.ini"
+  "spindle-status.hal:spindle-status.hal"
+  "milo-axis-postgui.hal:milo-axis-postgui.hal"
+  "milo-panel.xml:milo-panel.xml"
+  "milo-axisrc.py:milo-axisrc.py"
+  "milo-qtdragon.ini:milo-qtdragon.ini"
+  "milo-qtdragon-postgui.hal:milo-qtdragon-postgui.hal"
+  "restart-gui.sh:restart-gui.sh"
   "octopus/config.txt:octopus-config.txt"
 )
 
