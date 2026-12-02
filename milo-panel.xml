@@ -1,0 +1,51 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!--
+  AXIS side panel for Milo (PYVCP in milo.ini). Pins are netted in
+  milo-axis-postgui.hal. Set = commanded RPM after override; Actual = the
+  VFD's output frequency (0220H) x 6. Errors = consecutive failed Modbus
+  replies; the E-stop cuts the VFD's power, so it climbs while E-stopped.
+-->
+<pyvcp>
+  <labelframe text="Spindle RPM">
+    <font>("Helvetica",13)</font>
+    <vbox>
+      <hbox>
+        <label><text>"Set"</text><width>7</width><anchor>"w"</anchor><font>("Helvetica",13)</font></label>
+        <number><halpin>"spindle-cmd"</halpin><format>"6.0f"</format><font>("Helvetica",24,"bold")</font></number>
+      </hbox>
+      <hbox>
+        <label><text>"Actual"</text><width>7</width><anchor>"w"</anchor><font>("Helvetica",13)</font></label>
+        <number><halpin>"spindle-rpm"</halpin><format>"6.0f"</format><font>("Helvetica",24,"bold")</font></number>
+      </hbox>
+      <bar>
+        <halpin>"spindle-rpm-bar"</halpin>
+        <min_>0</min_>
+        <max_>24000</max_>
+        <format>"5.0f"</format>
+        <bgcolor>"grey30"</bgcolor>
+        <fillcolor>"#3d8b5a"</fillcolor>
+        <canvas_width>230</canvas_width>
+        <canvas_height>36</canvas_height>
+        <bar_height>22</bar_height>
+        <bar_width>186</bar_width>
+      </bar>
+      <hbox>
+        <led><halpin>"spindle-at-speed"</halpin><size>18</size><on_color>"#3dbb5a"</on_color><off_color>"grey35"</off_color></led>
+        <label><text>" At speed"</text><font>("Helvetica",13)</font></label>
+      </hbox>
+    </vbox>
+  </labelframe>
+  <labelframe text="VFD link (Modbus)">
+    <font>("Helvetica",13)</font>
+    <vbox>
+      <hbox>
+        <led><halpin>"mb-link-ok"</halpin><size>18</size><on_color>"#3dbb5a"</on_color><off_color>"#d03030"</off_color></led>
+        <label><text>" Link OK"</text><font>("Helvetica",13)</font></label>
+      </hbox>
+      <hbox>
+        <label><text>"Errors in a row"</text><font>("Helvetica",13)</font></label>
+        <u32><halpin>"mb-errors"</halpin><font>("Helvetica",16,"bold")</font></u32>
+      </hbox>
+    </vbox>
+  </labelframe>
+</pyvcp>

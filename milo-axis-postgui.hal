@@ -1,0 +1,13 @@
+##############################################################################
+# AXIS POST-GUI — the spindle side panel (milo-panel.xml)
+#
+# POSTGUI_HALFILE in milo.ini. It has to run after the GUI because the pyvcp.*
+# pins don't exist until AXIS has built the panel. Spindle signals come from
+# spindle.hal, Modbus ones from spindle-status.hal.
+##############################################################################
+
+net spindle-rpm-cmd    => pyvcp.spindle-cmd
+net spindle-rpm-fb     => pyvcp.spindle-rpm pyvcp.spindle-rpm-bar
+net spindle-at-speed   => pyvcp.spindle-at-speed
+net spindle-mb-link-ok => pyvcp.mb-link-ok
+net spindle-mb-errors  => pyvcp.mb-errors

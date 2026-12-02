@@ -1,0 +1,28 @@
+##############################################################################
+# SPINDLE STATUS — Modbus link health, for whichever GUI is showing it
+#
+# A HALFILE in both milo.ini (AXIS side panel) and milo-qtdragon.ini (the
+# MB ERRORS box). Each GUI's POSTGUI file nets these signals to its own pins.
+#
+# mb2hal's num_errors counts CONSECUTIVE failures: the first good reply resets
+# it to 0 (mb2hal.c, 2.9 branch, "transaction and link OK"). The readback
+# transaction (spindle-fb, 0220H) polls continuously, so its counter is the
+# link health. The E-stop cuts the VFD's power, so while it is pressed the
+# count climbs (~1/s) and the link shows down; that is expected.
+#   spindle-mb-errors   u32  the count
+#   spindle-mb-link-ok  bit  fewer than 3 failures in a row, so one reply lost
+#                            to spindle noise doesn't drop it
+##############################################################################
+
+loadrt conv_u32_float names=mb-errors-float
+loadrt wcomp names=mb-link-ok
+addf mb-errors-float servo-thread
+addf mb-link-ok servo-thread
+
+# link ok = 0, 1 or 2 consecutive errors (wcomp is strictly between)
+setp mb-link-ok.min -0.5
+setp mb-link-ok.max 2.5
+
+net spindle-mb-errors   mb2hal.spindle-fb.num_errors => mb-errors-float.in
+net spindle-mb-errors-f mb-errors-float.out => mb-link-ok.in
+net spindle-mb-link-ok  mb-link-ok.out
