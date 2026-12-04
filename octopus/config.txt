@@ -68,7 +68,7 @@
 		"RX pin": 			"PC_6",
 		"Address":			0,
 		"RSense":			0.11,
-		"Current":			900,
+		"Current":			1200,
 		"Microsteps":		8,
 		"Stealth chop":		"off",
 		"Stall sensitivity":0
