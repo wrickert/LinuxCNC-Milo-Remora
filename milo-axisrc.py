@@ -33,3 +33,10 @@ root_window.tk_setPalette(
     highlightBackground="#2e3135", highlightColor="#6a9fd8",
     insertBackground="#e6e6e6", troughColor="#1e2023",
     disabledForeground="#7a7f86", selectColor="#1e2023")
+
+# The DRO tab's text box is created with an explicit light-grey background
+# ([systembuttonface] in axis.tcl), so tk_setPalette above leaves its
+# background alone but turns its text light grey: unreadable. Give it its own
+# dark background and white text. (Applied live 2026-12-04 via Tk send.)
+widgets.numbers_text.configure(background="#101214", foreground="#ffffff",
+                               insertbackground="#ffffff")
